@@ -1,0 +1,31 @@
+{
+  "name": "markdown-site-framework",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev:github",
+    "dev:local": "npm run content:local && vite",
+    "dev:github": "npm run content:github && vite",
+    "build": "npm run content:github && vite build",
+    "build:local": "npm run content:local && vite build",
+    "build:github": "npm run content:github && vite build",
+    "preview": "vite preview",
+    "content:local": "node scripts/sync-content.mjs --source local",
+    "content:github": "node scripts/sync-content.mjs --source github"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "lucide-react": "^0.468.0",
+    "mermaid": "^11.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "react-router-dom": "^6.28.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

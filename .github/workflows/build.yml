@@ -1,0 +1,26 @@
+name: Build Markdown Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          CONTENT_REPO: tinitiateprime/tinitiate-data-appliance
+          CONTENT_BRANCH: ""
+          CONTENT_SOURCE_DIR: "banking-domain"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
